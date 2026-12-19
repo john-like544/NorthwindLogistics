@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Trial task – Northwind Logistics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#F5F0E6;--ink:#343434;--muted:#5F5B54;--line:#D8CFBB;--card:#F5F0E6;--navy:#172D43;--gold:#B49A68;--green:#172D43;--green-ink:#F5F0E6;--sign:#B49A68;--sign-ink:#172D43;
+--display:'Archivo',system-ui,sans-serif;--body:'Public Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body)}
+.wrap{max-width:44rem;margin:0 auto;padding:0 1.25rem 3rem}
+.logo{font:800 1.3rem var(--display);padding:1.1rem 0}
+.logo span{border-bottom:3px solid var(--gold);margin-right:.3rem}
+h1,h2{font-family:var(--display);line-height:1.1;margin:0}
+h1{font-size:clamp(2.1rem,7vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin:1.3rem 0 .8rem}
+h2{font-size:1.3rem;margin-bottom:.5rem}
+.lede{font-size:1.1rem;color:var(--muted);margin:0 0 1.2rem}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:.9rem;padding:1.3rem;margin:1rem 0}
+label{display:grid;gap:.3rem;font-weight:500;margin-bottom:.9rem}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:.55rem;padding:.7rem .85rem;width:100%}
+.btn{font:500 1rem var(--body);background:var(--green);color:var(--green-ink);border:0;border-radius:.55rem;padding:.75rem 1.4rem;cursor:pointer}
+.btn:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.95rem}
+td,th{border:1px solid var(--line);padding:.4rem .6rem;text-align:left}
+.note{color:var(--muted);font-size:.92rem}
+[hidden]{display:none!important}
+.logo{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="logo"><span>Northwind</span>Logistics</div>
+<h1>Your trial task</h1>
+<p class="lede">This is a practice task that tests the skills for your role. It uses made-up examples, not real company work.</p>
+
+<form class="card" id="f">
+<label>Full name<input id="nm" name="name" required autocomplete="name"></label>
+<label>Email address<input id="em" name="email" type="email" required autocomplete="email"></label>
+<label>Your job<select id="tk"></select></label>
+<div id="brief" style="margin:.5rem 0 1rem"></div>
+<label>Your answer<textarea id="ans" name="answer" rows="9" required></textarea></label>
+<label>Link to any extra file (optional)<input name="link" type="url" placeholder="https://drive.google.com/..."></label>
+<p class="note">Work on your own, and keep it under 60 minutes. Submit only once.</p>
+<button class="btn" id="go" type="submit">Submit trial task</button>
+<p id="err" role="alert" style="font-weight:500" hidden></p>
+</form>
+
+<div class="card" id="done" hidden>
+<h2>Trial task submitted</h2>
+<p style="margin:0" id="dm"></p>
+</div>
+</div>
+
+<script>
+var K=[
+{n:'Customer Service',h:'<p><b>Reply to this customer email.</b> Write the reply you would send (about 150 to 250 words).</p><p><i>“Hello, I ordered a jacket two weeks ago and it still has not arrived. Nobody has answered my last two emails. I want my money back or I will leave a bad review.”</i></p>'},
+{n:'Payment Officer',h:'<p><b>Review these three payments.</b> For each, say whether you would pay it or hold it, and explain why in one or two sentences.</p><table><tr><th></th><th>Purchase order</th><th>Invoice</th><th>Note</th></tr><tr><td>A</td><td>$500.00</td><td>$500.00</td><td>Approved by two managers</td></tr><tr><td>B</td><td>$1,200.00</td><td>$1,320.00</td><td>No explanation for the difference</td></tr><tr><td>C</td><td>$300.00</td><td>$300.00</td><td>Email asks to pay to a new bank account today</td></tr></table>'},
+{n:'Truck Driver',h:'<p><b>Plan a delivery day.</b> You must deliver a load 420 miles away. Snow is forecast on part of the route. Write your plan, covering:</p><ol><li>The checks you do before leaving</li><li>When you plan your rest and meal breaks, following the driving-hours rules where you work</li><li>What you do if snow slows you down and you may deliver late</li></ol>'},
+{n:'Clerk',h:'<p><b>Clean up these records.</b> Rewrite each one in the same format: <i>Last name, First name – DD Month YYYY – $0.00</i></p><ol><li>john smith, 3/4/2026, 45</li><li>MARY JONES – 12 march 2026 – $ 120.5</li><li>lee, ana 01-02-26 $9</li></ol><p class="note">Where a date could be read two ways, say which you assumed.</p>'}
+];
+var JOBS=[
+{t:'Customer Support Agent',co:'Northwind Logistics',c:0,x:['A customer says their internet keeps dropping. What should you ask first?',['Whether they want to cancel','When it started and what they have already tried','Whether they pay their bill on time','Nothing; send a technician'],1]},
+{t:'Call Center Representative',co:'Northwind Logistics',c:0,x:['A caller asks what their policy covers and you are not sure. What should you do?',['Tell them what you think it covers','Say it is covered to keep them happy','Check the policy documents and give accurate information, or pass it to a specialist','Tell them to read it themselves'],2]},
+{t:'Customer Service Associate',co:'Northwind Logistics',c:0,x:['A customer wants a refund without a receipt, but store policy allows only an exchange. What is best?',['Refuse and walk away','Give a refund to avoid an argument','Ask them to come back later','Explain the policy kindly and offer an exchange'],3]},
+{t:'Payment Officer',co:'Northwind Logistics',c:1,x:['A customer says they did not make a card payment. What should you do first?',['Record the dispute and follow the bank’s fraud procedure','Tell them it was probably them','Delete the transaction','Refund it without checking'],0]},
+{t:'Accounts Payable Officer',co:'Northwind Logistics',c:1,x:['What is a “three-way match” in accounts payable?',['Matching three bank accounts','Paying in three instalments','Matching the purchase order, delivery record and invoice before paying','Getting three quotes'],2]},
+{t:'Payments Processing Specialist',co:'Northwind Logistics',c:1,x:['You see the same payment submitted twice with the same reference. What should you do?',['Process both','Delete both','Process the second only','Hold the duplicate and check it before releasing'],3]},
+{t:'Local Delivery Truck Driver',co:'Northwind Logistics',c:2,x:['The delivery site is closed when you arrive. What should you do?',['Contact dispatch for instructions and do not leave the load unattended','Leave the load at the gate','Take it home','Leave the trailer unlocked'],0]},
+{t:'Long-Haul Truck Driver (CDL-A)',co:'Northwind Logistics',c:2,x:['You are running late and your legal driving hours are almost used up. What should you do?',['Keep driving past the limit','Falsify your log to gain time','Stop within your legal limit and tell dispatch','Let an unlicensed friend drive'],2]},
+{t:'Dedicated Route Driver',co:'Northwind Logistics',c:2,x:['Why is temperature control important when delivering fresh food?',['It makes the truck quieter','It saves fuel','It only matters in winter','It keeps the food safe and fresh until delivery'],3]},
+{t:'Office Clerk',co:'Northwind Logistics',c:3,x:['A member of the public asks to see another person’s record. What should you do?',['Show it to them','Read it aloud','Check the rules on who may see records before sharing','Email them a copy'],2]},
+{t:'Data Entry Clerk',co:'Northwind Logistics',c:3,x:['You notice a typing mistake in a patient record you entered yesterday. What should you do?',['Correct it following the correction procedure and tell your supervisor','Leave it because it is old','Delete the whole record','Hope nobody notices'],0]},
+{t:'Order Processing Clerk',co:'Northwind Logistics',c:3,x:['An order asks for 24 items but your stock list shows 20. What should you do?',['Ship 24 anyway','Cancel it without telling anyone','Send 20 and say nothing','Tell the customer and offer a partial shipment or a wait for stock'],3]}
+];
+function $(i){return document.getElementById(i)}
+var sel=$('tk');
+JOBS.forEach(function(j,n){var o=document.createElement('option');o.value=n;o.textContent=j.t+' – '+j.co;sel.appendChild(o)});
+function draw(){var j=JOBS[sel.value];$('brief').innerHTML='<p class="note">Trial task for the '+j.t+' position at '+j.co+'.</p>'+K[j.c].h}
+sel.onchange=draw;
+try{var d=JSON.parse(localStorage.getItem('sj_trial')||'null');if(d){$('nm').value=d.n||'';$('em').value=d.e||'';if(d.j>=0&&d.j<JOBS.length)sel.value=d.j}}catch(e){}
+var p=parseInt(new URLSearchParams(location.search).get('job'),10);
+if(p>=0&&p<JOBS.length)sel.value=p;
+draw();
+$('f').onsubmit=function(e){
+  e.preventDefault();
+  var b=$('go'),err=$('err'),j=JOBS[sel.value],k=K[j.c];
+  err.hidden=true;b.disabled=true;b.textContent='Sending...';
+  var f=this.elements;
+  fetch('https://formspree.io/f/xoewnzkl',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({stage:'Trial task',job:j.t,company:j.co,task:k.n,name:f.name.value,email:f.email.value,answer:f.answer.value,link:f.link.value,_subject:'Trial task: '+f.name.value+' – '+j.t+' at '+j.co})})
+  .then(function(r){if(!r.ok)throw 0;
+    $('dm').textContent='Thank you, '+f.name.value.split(' ')[0]+'. Woodcock Thomas will review your trial task for the '+j.t+' position at '+j.co+' and contact you about the next steps.';
+    $('f').hidden=true;$('done').hidden=false;})
+  .catch(function(){err.textContent='Your task could not be sent. Please check your connection and try again.';err.hidden=false;b.disabled=false;b.textContent='Submit trial task'});
+};
+</script>
+</body>
+</html>

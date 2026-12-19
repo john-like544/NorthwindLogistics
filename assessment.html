@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Job assessments – Northwind Logistics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#F5F0E6;--ink:#343434;--muted:#5F5B54;--line:#D8CFBB;--card:#F5F0E6;--navy:#172D43;--gold:#B49A68;--green:#172D43;--green-ink:#F5F0E6;--sign:#B49A68;--sign-ink:#172D43;
+--display:'Archivo',system-ui,sans-serif;--body:'Public Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--body)}
+.wrap{max-width:42rem;margin:0 auto;padding:0 1.25rem 3rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.logo{font:800 1.3rem var(--display)}
+.logo span{border-bottom:3px solid var(--gold);margin-right:.3rem}
+nav a{color:var(--ink);font-weight:500;text-decoration:none}
+h1,h2{font-family:var(--display);line-height:1.08;margin:0}
+h1{font-size:clamp(2.1rem,7vw,3.4rem);font-weight:800;letter-spacing:-.02em;margin:1.5rem 0 .8rem}
+h2{font-size:1.35rem}
+.lede{font-size:1.1rem;color:var(--muted);margin:0 0 1.5rem}
+label.f{display:grid;gap:.3rem;font-weight:500;margin-bottom:.9rem}
+input[type=text],input[type=email],select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:.55rem;padding:.7rem .85rem;width:100%}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.9rem;margin:1.2rem 0}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--green);color:var(--green-ink);border-radius:.8rem;padding:1.1rem;display:flex;flex-direction:column;gap:.3rem}
+.tile b{font:700 1.15rem var(--display)}
+.tile small{opacity:.85}
+.tile:focus-visible,.btn:focus-visible,.opt:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:.9rem;padding:1.3rem}
+.top{display:flex;justify-content:space-between;color:var(--muted);font-weight:500;margin-bottom:.8rem}
+.opt{display:block;border:1.5px solid var(--line);border-radius:.65rem;padding:.8rem 1rem;margin:.6rem 0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--green);border-width:2.5px;padding:calc(.8rem - 1px) calc(1rem - 1px)}
+.btn{font:500 1rem var(--body);background:var(--green);color:var(--green-ink);border:0;border-radius:.55rem;padding:.75rem 1.4rem;cursor:pointer;margin-top:.8rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.score{font:800 3rem var(--display);margin:.3rem 0}
+.badge{display:inline-block;background:var(--sign);color:var(--sign-ink);padding:.15rem .7rem;border-radius:2rem;font-weight:500}
+[hidden]{display:none!important}
+.logo{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo"><span>Northwind</span>Logistics</div></nav>
+
+<section id="s1">
+<h1>Online job assessments</h1>
+<p class="lede">This short test is specific to the job you applied for. It has 6 questions and a 10-minute time limit. You need 70% to pass.</p>
+<form id="info" onsubmit="return false">
+<label class="f">Full name<input type="text" id="nm" required autocomplete="name"></label>
+<label class="f">Email address<input type="email" id="em" required autocomplete="email"></label>
+</form>
+<div id="pick"><label class="f">Choose your job<select id="jb"></select></label></div>
+<p id="fixed" class="lede" hidden></p>
+<button class="btn" id="startbtn" type="button">Start the test</button>
+</section>
+
+<section id="s2" hidden>
+<div class="card">
+<div class="top"><span id="prog"></span><span id="clock" aria-live="off"></span></div>
+<fieldset style="border:0;padding:0;margin:0">
+<legend id="qt" style="font:700 1.25rem var(--display);margin-bottom:.4rem;padding:0"></legend>
+<div id="opts"></div>
+</fieldset>
+<button class="btn" id="next"></button>
+</div>
+</section>
+
+<section id="s3" hidden>
+<div class="card">
+<h2 id="rt"></h2>
+<div class="score" id="sc"></div>
+<p><span class="badge" id="pf"></span></p>
+<p id="st" aria-live="polite" style="color:var(--muted)"></p>
+<a class="btn" id="go" href="trial.html" hidden style="display:inline-block;text-decoration:none;margin-right:.5rem">Continue to your trial task</a><button class="btn" onclick="location.reload()">Retake the test</button>
+</div>
+</section>
+</div>
+
+<script>
+var T=[
+{n:'Customer Service',q:[
+['A customer is angry because their order is late. What should you do first?',['Tell them it is not your fault','Listen, apologise for the problem and ask for the order details','Transfer them to another agent straight away','Ask them to calm down'],1],
+['You do not know the answer to a customer’s question. What is best?',['Give your best guess','Say it is not your department','Be honest, find out the answer and follow up','Tell them to search online'],2],
+['Which is the best example of active listening?',['Repeating back the main points to confirm you understood','Interrupting with a solution','Checking your phone while they talk','Finishing their sentences'],0],
+['A customer wants a refund that is against company policy. What should you do?',['Give the refund anyway','Say no and end the call','Argue until they give up','Politely explain the policy and offer an alternative'],3],
+['You cannot reach your supervisor while working remotely and a problem comes up. What is best?',['Ignore the problem','Check the written procedures, act within them and send a clear message to your supervisor','Wait until tomorrow','Ask the customer what to do'],1]]},
+{n:'Payment Officer',q:[
+['An invoice total is $1,250.00 but the payment request says $1,520.00. What should you do?',['Pay the larger amount','Flag the difference and hold the payment until it is resolved','Pay the average','Pay and fix it later'],1],
+['Why do companies require two people to approve large payments?',['To make payments faster','To save paper','To reduce fraud and errors','To avoid bank fees'],2],
+['An $840.00 invoice has a 2% discount if paid within 10 days. How much do you pay if you pay on day 5?',['$823.20','$838.32','$840.00','$817.60'],0],
+['Which is a warning sign of a fraudulent payment request?',['The invoice matches the purchase order','The invoice number is correct','The request is signed by the manager','An urgent email asking you to change a vendor’s bank details'],3],
+['What does a bank reconciliation compare?',['Employee hours with pay','The company’s records with the bank statement','Invoices with the budget','Tax forms with receipts'],1]]},
+{n:'Truck Driver',q:[
+['Which should you check during a pre-trip inspection?',['The radio and seats only','Fuel level only','Brakes, tires, lights and coupling devices','Only your paperwork'],2],
+['What should you do when driving in heavy rain?',['Speed up to get out of it','Slow down and increase your following distance','Use cruise control','Use only your high beams'],1],
+['Why do hours-of-service rules exist?',['To prevent driver fatigue and make roads safer','To raise delivery costs','To limit fuel use','To reduce paperwork'],0],
+['You start feeling drowsy while driving. What is the best action?',['Open the window and keep going','Turn up the radio','Drink coffee and continue','Pull over safely and rest'],3],
+['When should you check that your cargo is secure?',['Only before you leave','Only when you arrive','Soon after starting and again at regular intervals','Only if the load looks loose'],2]]},
+{n:'Clerk',q:[
+['Which list is in alphabetical order by last name?',['Brooks, Brown, Bryant','Brown, Brooks, Bryant','Bryant, Brooks, Brown','Brooks, Bryant, Brown'],0],
+['You have just finished typing records into a system. What should you do next?',['Submit and move on immediately','Delete the source documents','Check your entries against the source documents','Ask a customer to check them'],2],
+['What is 15% of 200?',['20','30','35','40'],1],
+['You are leaving your desk and a client file is open on your screen. What should you do?',['Leave it open so you can resume quickly','Turn the screen brightness down','Ask a colleague to watch it','Lock your screen or log out'],3],
+['Which date format is the least likely to be misread?',['03/04/05','3-4-05','4 March 2005','4/3/05'],2]]}
+];
+var JOBS=[
+{t:'Customer Support Agent',co:'Northwind Logistics',c:0,x:['A customer says their internet keeps dropping. What should you ask first?',['Whether they want to cancel','When it started and what they have already tried','Whether they pay their bill on time','Nothing; send a technician'],1]},
+{t:'Call Center Representative',co:'Northwind Logistics',c:0,x:['A caller asks what their policy covers and you are not sure. What should you do?',['Tell them what you think it covers','Say it is covered to keep them happy','Check the policy documents and give accurate information, or pass it to a specialist','Tell them to read it themselves'],2]},
+{t:'Customer Service Associate',co:'Northwind Logistics',c:0,x:['A customer wants a refund without a receipt, but store policy allows only an exchange. What is best?',['Refuse and walk away','Give a refund to avoid an argument','Ask them to come back later','Explain the policy kindly and offer an exchange'],3]},
+{t:'Payment Officer',co:'Northwind Logistics',c:1,x:['A customer says they did not make a card payment. What should you do first?',['Record the dispute and follow the bank’s fraud procedure','Tell them it was probably them','Delete the transaction','Refund it without checking'],0]},
+{t:'Accounts Payable Officer',co:'Northwind Logistics',c:1,x:['What is a “three-way match” in accounts payable?',['Matching three bank accounts','Paying in three instalments','Matching the purchase order, delivery record and invoice before paying','Getting three quotes'],2]},
+{t:'Payments Processing Specialist',co:'Northwind Logistics',c:1,x:['You see the same payment submitted twice with the same reference. What should you do?',['Process both','Delete both','Process the second only','Hold the duplicate and check it before releasing'],3]},
+{t:'Local Delivery Truck Driver',co:'Northwind Logistics',c:2,x:['The delivery site is closed when you arrive. What should you do?',['Contact dispatch for instructions and do not leave the load unattended','Leave the load at the gate','Take it home','Leave the trailer unlocked'],0]},
+{t:'Long-Haul Truck Driver (CDL-A)',co:'Northwind Logistics',c:2,x:['You are running late and your legal driving hours are almost used up. What should you do?',['Keep driving past the limit','Falsify your log to gain time','Stop within your legal limit and tell dispatch','Let an unlicensed friend drive'],2]},
+{t:'Dedicated Route Driver',co:'Northwind Logistics',c:2,x:['Why is temperature control important when delivering fresh food?',['It makes the truck quieter','It saves fuel','It only matters in winter','It keeps the food safe and fresh until delivery'],3]},
+{t:'Office Clerk',co:'Northwind Logistics',c:3,x:['A member of the public asks to see another person’s record. What should you do?',['Show it to them','Read it aloud','Check the rules on who may see records before sharing','Email them a copy'],2]},
+{t:'Data Entry Clerk',co:'Northwind Logistics',c:3,x:['You notice a typing mistake in a patient record you entered yesterday. What should you do?',['Correct it following the correction procedure and tell your supervisor','Leave it because it is old','Delete the whole record','Hope nobody notices'],0]},
+{t:'Order Processing Clerk',co:'Northwind Logistics',c:3,x:['An order asks for 24 items but your stock list shows 20. What should you do?',['Ship 24 anyway','Cancel it without telling anyone','Send 20 and say nothing','Tell the customer and offer a partial shipment or a wait for stock'],3]}
+];
+var CATN=['Customer Service','Payment Officer','Truck Driver','Clerk'];
+var J,QS,i=0,ans=[],left=600,tm=null,jid=0;
+function $(id){return document.getElementById(id)}
+var sel=$('jb');
+CATN.forEach(function(c,k){var g=document.createElement('optgroup');g.label=c;JOBS.forEach(function(j,n){if(j.c===k){var o=document.createElement('option');o.value=n;o.textContent=j.t+' – '+j.co;g.appendChild(o)}});sel.appendChild(g)});
+var p=parseInt(new URLSearchParams(location.search).get('job'),10);
+if(p>=0&&p<JOBS.length){sel.value=p;$('pick').hidden=true;$('fixed').textContent='Assessment for: '+JOBS[p].t+' at '+JOBS[p].co;$('fixed').hidden=false}
+$('startbtn').onclick=function(){if(!$('info').reportValidity())return;begin(parseInt(sel.value,10))};
+function begin(n){jid=n;J=JOBS[n];QS=T[J.c].q.concat([J.x]);i=0;ans=[];left=600;$('s1').hidden=true;$('s2').hidden=false;show();tick();tm=setInterval(tick,1000)}
+function tick(){
+  var m=Math.floor(left/60),s=left%60;
+  $('clock').textContent='Time left: '+m+':'+(s<10?'0':'')+s;
+  if(left<=0){finish();return}
+  left--;
+}
+function show(){
+  var q=QS[i];
+  $('prog').textContent=J.co+' · '+J.t+' · Question '+(i+1)+' of '+QS.length;
+  $('qt').textContent=q[0];$('opts').innerHTML='';
+  q[1].forEach(function(x,j){
+    var l=document.createElement('label'),r=document.createElement('input');
+    l.className='opt';r.type='radio';r.name='a';r.checked=ans[i]===j;
+    r.onchange=function(){ans[i]=j;$('next').disabled=false};
+    l.appendChild(r);l.appendChild(document.createTextNode(' '+x));$('opts').appendChild(l);
+  });
+  $('next').textContent=i===QS.length-1?'Finish test':'Next question';
+  $('next').disabled=ans[i]===undefined;
+}
+$('next').onclick=function(){if(i===QS.length-1)finish();else{i++;show()}};
+function finish(){
+  if(!tm)return;
+  clearInterval(tm);tm=null;
+  var n=0;
+  QS.forEach(function(q,k){if(ans[k]===q[2])n++});
+  var pct=Math.round(n/QS.length*100),pass=pct>=70;
+  $('s2').hidden=true;$('s3').hidden=false;
+  $('rt').textContent=J.t+' at '+J.co+' – assessment complete';
+  $('sc').textContent=n+' / '+QS.length+' ('+pct+'%)';
+  $('pf').textContent=pass?'Passed':'Not passed';
+  $('st').textContent='Sending your result...';
+  $('go').hidden=!pass;
+  if(pass){try{localStorage.setItem('sj_trial',JSON.stringify({n:$('nm').value,e:$('em').value,j:jid}))}catch(x){}}
+  fetch('https://formspree.io/f/xoewnzkl',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({assessment:'Assessment',job:J.t,company:J.co,name:$('nm').value,email:$('em').value,score:n+' / '+QS.length,percent:pct+'%',result:pass?'Passed':'Not passed',_subject:'Assessment result: '+$('nm').value+' – '+J.t+' at '+J.co+' – '+pct+'%'})})
+  .then(function(r){if(!r.ok)throw 0;$('st').textContent='Your result has been sent to Woodcock Thomas, who will contact you about the next steps.'})
+  .catch(function(){$('st').textContent='We could not send your result automatically. Please keep a note of your score and tell Woodcock Thomas.'});
+}
+</script>
+</body>
+</html>
