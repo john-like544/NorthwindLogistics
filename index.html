@@ -103,6 +103,8 @@ dialog label{display:grid;gap:.3rem;font-weight:500;font-size:.95rem}
 <div class="done" id="done" hidden>
 <h2>Application sent</h2>
 <p id="dmsg" style="margin:0"></p>
+<p style="margin:0"><a class="btn" id="txt" href="#" style="display:inline-block;text-decoration:none">Text Woodcock Thomas now</a></p>
+<p style="margin:0;color:var(--muted);font-size:.9rem">This opens your messaging app with a message ready to send. Standard text message rates may apply. On a computer, use your phone to text +1 941 246 1275.</p>
 <p style="margin:0"><b>One more step:</b> upload your CV (PDF or DOC) so your application can be reviewed.</p>
 <p style="margin:0"><a class="btn" id="upl" href="https://tally.so/r/9NWepG" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Upload your documents</a></p>
 <div class="row"><button class="btn" id="close">Back to jobs</button></div>
@@ -187,6 +189,7 @@ document.getElementById('aform').onsubmit=function(e){
     if(!r.ok)throw new Error('fail');
     document.getElementById('dmsg').textContent='Thank you, '+n+'. Your application for the '+cur.t+' position at '+cur.co+' has been received. Woodcock Thomas will contact you to arrange your interview.';
     try{localStorage.setItem('sj_last',JSON.stringify({n:n,j:cur.t,c:cur.co}))}catch(x){}
+    document.getElementById('txt').href='sms:+19412461275?&body='+encodeURIComponent('Hello, I am '+data.name+'. I just applied for the '+cur.t+' position at '+cur.co+'. I am willing to do an interview.');
     document.getElementById('upl').href='https://tally.so/r/9NWepG?job='+encodeURIComponent(cur.t)+'&company='+encodeURIComponent(cur.co);
     f.reset();f.hidden=true;document.getElementById('done').hidden=false;
   })
